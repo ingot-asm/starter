@@ -6,6 +6,7 @@ two Blade views and the error pages. Clone it, then:
 ```sh
 ./ingot framework:install   # fetch the framework pinned in framework.lock into vendor/
 cp .env.example .env
+touch database/database.sqlite   # the SQLite database DB:: uses (git-ignored)
 ./ingot serve               # build, then serve http://127.0.0.1:8000
 ```
 
@@ -19,6 +20,7 @@ of `vendor/`: `FRAMEWORK=../framework ./ingot serve`.
 | `app/Http/Kernel.s` | the global middleware stack |
 | `app/Providers/AppServiceProvider.*.s` | runs once at boot |
 | `app/View/components.s` | class components (`<x-name>` tags handled in assembly) |
+| `database/database.sqlite` | the database (`DB_DATABASE`); try `./ingot tinker --execute="DB::select('select sqlite_version()')"` |
 | `database/tables/users.s` | the users the session guard can log in (empty) |
 | `resources/views/` | Blade templates, re-read on every request |
 | `public/` | static files |
@@ -27,4 +29,5 @@ of `vendor/`: `FRAMEWORK=../framework ./ingot serve`.
 `make` builds `bin/ingot-<os>-<arch>` for this machine; `make OS=linux
 ARCH=arm64` (or `x86_64`, or `OS=darwin`) cross-builds. `./ingot test` runs
 the smoke tests. Everything else — Blade, sessions, validation, auth, the
-SQLite engine, configuration — is documented by the framework.
+`DB` facade and its SQLite engine, collections, configuration — is
+documented by the framework and on the Ingot docs site.
