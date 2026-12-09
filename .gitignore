@@ -1,0 +1,8 @@
+/build
+/bin/
+/vendor/
+/storage/framework/down
+.env
+*.core
+core
+core.[0-9]*

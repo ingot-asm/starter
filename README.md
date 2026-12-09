@@ -1,0 +1,30 @@
+# Ingot starter application
+
+A new application on the Ingot framework: a route, a controller,
+two Blade views and the error pages. Clone it, then:
+
+```sh
+./ingot framework:install   # fetch the framework pinned in framework.lock into vendor/
+cp .env.example .env
+./ingot serve               # build, then serve http://127.0.0.1:8000
+```
+
+Working on the framework at the same time? Build against a checkout instead
+of `vendor/`: `FRAMEWORK=../framework ./ingot serve`.
+
+| Path | |
+|---|---|
+| `routes/web.s` | the routes: `Route_get "/hello/{name}", WelcomeController, hello, "hello"` |
+| `app/Http/Controllers/` | actions, one file per CPU: `Name.arm64.s`, `Name.x86_64.s` |
+| `app/Http/Kernel.s` | the global middleware stack |
+| `app/Providers/AppServiceProvider.*.s` | runs once at boot |
+| `app/View/components.s` | class components (`<x-name>` tags handled in assembly) |
+| `database/tables/users.s` | the users the session guard can log in (empty) |
+| `resources/views/` | Blade templates, re-read on every request |
+| `public/` | static files |
+| `lang/<locale>.json` | translations |
+
+`make` builds `bin/ingot-<os>-<arch>` for this machine; `make OS=linux
+ARCH=arm64` (or `x86_64`, or `OS=darwin`) cross-builds. `./ingot test` runs
+the smoke tests. Everything else — Blade, sessions, validation, auth, the
+SQLite engine, configuration — is documented by the framework.

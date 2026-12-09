@@ -1,0 +1,17 @@
+@extends('layouts.app')
+
+@section('title', 'Welcome')
+
+@section('content')
+<h1>It works.</h1>
+<p class="lead">This page was rendered by a Blade template, served by a native {{ $platform_format }} binary written in assembly.</p>
+
+<h2>Next steps</h2>
+<ol>
+    <li>Add a route in <code>routes/web.s</code>.</li>
+    <li>Write its action in <code>app/Http/Controllers</code>, one file per CPU.</li>
+    <li>Return a view from <code>resources/views</code>. Templates are re-read on every request, so just refresh.</li>
+</ol>
+
+<p>Try a route parameter: <a href="/hello/World">/hello/World</a>.</p>
+@endsection
