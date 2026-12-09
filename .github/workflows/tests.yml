@@ -1,0 +1,20 @@
+# Build the starter against the framework version in framework.lock and run
+# its smoke tests, as a new application would.
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the framework (framework.lock)
+        run: ./ingot framework:install
+      - name: Build
+        run: make
+      - name: Smoke tests
+        run: make test
