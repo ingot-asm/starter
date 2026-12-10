@@ -4,5 +4,5 @@
 /storage/framework/down
 .env
 *.core
-core
+/core
 core.[0-9]*
