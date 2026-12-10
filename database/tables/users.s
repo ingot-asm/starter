@@ -1,8 +1,8 @@
 // ============================================================================
 //  database/tables/users.s — the users the session guard can log in
-//  (the framework's auth user provider; see "The app contract" in
-//  ingot.inc). Empty: add rows of id, name, email, and one password per
-//  row in _user_passwords. Ids are 1-based row numbers.
+//  (the app's user provider: USER_PROVIDER, see "The app contract" in
+//  ingot.inc). Empty: add rows of id, name, email, set the count, and add
+//  one password per row to user_passwords. Ids are 1-based row numbers.
 // ============================================================================
 .include "ingot.inc"
 
@@ -16,7 +16,8 @@ SECTION_CONST
 _user_fields:
     .quad uf_id, uf_name, uf_email
 
-.globl _User_table, _user_passwords
-_User_table:
-    .quad 0, USER_FIELDS, _user_fields, _user_passwords
-_user_passwords:
+users_table:
+    .quad 0, USER_FIELDS, _user_fields, user_passwords
+user_passwords:
+
+USER_PROVIDER users_table, user_passwords

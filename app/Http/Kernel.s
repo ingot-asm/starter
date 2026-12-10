@@ -1,13 +1,10 @@
 // ============================================================================
 //  app/Http/Kernel.s — the global middleware stack, run in order on every
-//  request before routing. Add your own middleware functions to the list.
+//  request before routing. Add your own: MIDDLEWARE _YourMiddleware — an
+//  int fn() that returns 0 to pass the request on, non-zero when it wrote
+//  the response itself.
 // ============================================================================
 .include "ingot.inc"
 
-SECTION_CONST
-.p2align 3
-.globl _app_middleware
-_app_middleware:
-    .quad _PreventRequestsDuringMaintenance
-    .quad _RedirectTrailingSlash
-    .quad 0
+MIDDLEWARE _PreventRequestsDuringMaintenance
+MIDDLEWARE _RedirectTrailingSlash

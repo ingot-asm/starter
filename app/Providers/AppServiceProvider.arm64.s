@@ -4,5 +4,7 @@
 // ============================================================================
 .include "ingot.inc"
 
+SERVICE_PROVIDER _AppServiceProvider_boot
+
 FN _AppServiceProvider_boot
     ret

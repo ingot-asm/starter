@@ -9,9 +9,5 @@
 // ============================================================================
 .include "ingot.inc"
 
-ROUTES_BEGIN
-
 Route_get "/",             WelcomeController, index, "welcome"
 Route_get "/hello/{name}", WelcomeController, hello, "hello"
-
-ROUTES_END

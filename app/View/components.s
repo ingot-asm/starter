@@ -5,5 +5,3 @@
 // ============================================================================
 .include "ingot.inc"
 
-BLADE_COMPONENTS_BEGIN
-BLADE_COMPONENTS_END
