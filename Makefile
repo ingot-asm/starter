@@ -6,12 +6,12 @@
 #   make OS=darwin ARCH=arm64    macOS on Apple Silicon (needs Xcode CLT)
 #
 # Output: bin/ingot-<os>-<arch>. Override the tools with AS=, LD= or CROSS=.
-# The framework comes from vendor/ (./ingot framework:install), or from any
+# The framework comes from vendor/ (./anvil framework:install), or from any
 # checkout: FRAMEWORK=../framework make
 
 FRAMEWORK ?= vendor/ingot/framework
 ifeq ($(wildcard $(FRAMEWORK)/framework.mk),)
-  $(error No framework at '$(FRAMEWORK)'. Run ./ingot framework:install, or set FRAMEWORK=../framework)
+  $(error No framework at '$(FRAMEWORK)'. Run ./anvil framework:install, or set FRAMEWORK=../framework)
 endif
 include $(FRAMEWORK)/framework.mk
 

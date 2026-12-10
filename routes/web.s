@@ -5,7 +5,7 @@
 //  Route_get "/uri", Controller, action, "route.name"
 //  Route parameters reach the action as (ptr, len) pairs: x0/x1, x2/x3, ...
 //  on arm64; rdi/rsi, rdx/rcx, ... on x86-64. Run `make` after a change
-//  (./ingot serve does it for you).
+//  (./anvil serve does it for you).
 // ============================================================================
 .include "ingot.inc"
 
